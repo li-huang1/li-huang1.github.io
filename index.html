@@ -422,12 +422,11 @@
       <div class="button-row contact-actions">
         <a class="button" href="mailto:thegrayhunt2018@gmail.com">Email Li</a>
         <a class="button secondary" href="https://linkedin.com/in/li-huang-34425928b" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <button class="button secondary pdf-button" type="button">Download Resume (PDF)</button>
+        <a class="button secondary pdf-button" href="li-huang-resume.pdf" download>Download Resume (PDF)</a>
       </div>
     </div>
     <p class="footer-note">© <span id="year">2026</span> Li Huang</p>
   </footer>
-  <div class="toast" role="status" aria-live="polite">PDF resume will be available soon.</div>
 
   <script>
     (function () {
@@ -517,12 +516,6 @@
         sections.forEach(function (section) { sectionObserver.observe(section); });
       }
 
-      var toast = document.querySelector('.toast');
-      var toastTimer;
-      document.querySelector('.pdf-button').addEventListener('click', function () {
-        clearTimeout(toastTimer); toast.classList.add('show');
-        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
-      });
     })();
   </script>
 </body>
