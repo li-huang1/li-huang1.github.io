@@ -1,86 +1,529 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>CV Using HTML & CSS</title>
-    <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Li Huang — Product Development Manager (Market Analyst), Home &amp; Kitchen across Amazon, Macy’s, and Wayfair, with 10+ years in marketplace growth and digital marketing." />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;display=swap" rel="stylesheet" />
+  <title>Li Huang — Product Development Manager (Market Analyst), Home &amp; Kitchen</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ink: #0d2238;
+      --ink-soft: #415164;
+      --paper: #f7f9fb;
+      --surface: #ffffff;
+      --surface-2: #eef3f6;
+      --line: #d7e0e7;
+      --navy: #102b46;
+      --navy-2: #1f4565;
+      --accent: #c56b39;
+      --accent-soft: #f5e7de;
+      --accent-ink: #87401d;
+      --shadow: 0 18px 50px rgba(21, 48, 72, .09);
+      --max: 1160px;
+      --serif: "Newsreader", Georgia, serif;
+      --sans: "DM Sans", "Helvetica Neue", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #edf3f7;
+        --ink-soft: #b6c2cc;
+        --paper: #0b1621;
+        --surface: #111f2c;
+        --surface-2: #172938;
+        --line: #2b4050;
+        --navy: #d9eaf6;
+        --navy-2: #9fc4dd;
+        --accent: #e69461;
+        --accent-soft: #3c281f;
+        --accent-ink: #ffc09a;
+        --shadow: 0 18px 50px rgba(0, 0, 0, .22);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    .skip-link {
+      position: fixed; left: 16px; top: -60px; z-index: 100;
+      background: var(--ink); color: var(--paper); padding: 10px 14px;
+    }
+    .skip-link:focus { top: 10px; }
+    .site-nav {
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+      backdrop-filter: blur(14px);
+    }
+    .nav-inner {
+      max-width: var(--max); margin: 0 auto; min-height: 64px; padding: 0 28px;
+      display: flex; align-items: center; justify-content: flex-end; gap: 26px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a {
+      text-decoration: none; color: var(--ink-soft); font-size: .88rem; font-weight: 600;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible, .nav-links a.active { color: var(--accent); }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); padding: 8px; }
+    .menu-toggle svg { display: block; }
+    .hero {
+      max-width: var(--max); margin: 0 auto; padding: 104px 28px 86px;
+      display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(270px, .65fr); gap: 70px; align-items: end;
+    }
+    .hero-rule { width: 56px; height: 4px; background: var(--accent); margin-bottom: 32px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 19px; font-family: var(--serif); font-size: clamp(4.25rem, 9vw, 8rem);
+      line-height: .82; letter-spacing: -.065em; font-weight: 600; color: var(--navy);
+    }
+    .role {
+      max-width: 690px; margin-bottom: 26px; font-family: var(--serif);
+      font-size: clamp(1.45rem, 3vw, 2.15rem); line-height: 1.18; color: var(--ink); letter-spacing: -.02em;
+    }
+    .location { display: flex; align-items: center; gap: 9px; color: var(--ink-soft); font-weight: 500; }
+    .hero-contact { border-top: 1px solid var(--line); padding-top: 24px; }
+    .hero-contact p { margin-bottom: 18px; font-size: .95rem; color: var(--ink-soft); }
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 44px; padding: 10px 16px; border: 1px solid var(--navy);
+      color: var(--paper); background: var(--navy); text-decoration: none; font-weight: 700; font-size: .9rem;
+      border-radius: 5px; cursor: pointer;
+    }
+    .button.secondary { background: transparent; color: var(--navy); border-color: var(--line); }
+    .button:hover, .button:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .button svg { flex: 0 0 auto; }
+    section { scroll-margin-top: 74px; }
+    .section-inner { max-width: var(--max); margin: 0 auto; padding: 88px 28px; }
+    .section-label {
+      margin-bottom: 22px; color: var(--accent); font-size: .78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .16em;
+    }
+    .section-title {
+      margin-bottom: 42px; font-family: var(--serif); font-size: clamp(2.35rem, 5vw, 4rem);
+      line-height: 1; letter-spacing: -.035em; font-weight: 600; color: var(--navy);
+    }
+    .about { background: var(--surface); border-block: 1px solid var(--line); }
+    .about-grid { display: grid; grid-template-columns: .55fr 1.45fr; gap: 72px; }
+    .about-grid .section-title { margin: 0; }
+    .about-copy { font-size: clamp(1.1rem, 1.7vw, 1.32rem); line-height: 1.75; color: var(--ink-soft); }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .metrics .section-inner { padding-bottom: 104px; }
+    .metrics-grid {
+      display: grid; grid-template-columns: repeat(12, 1fr); border-top: 1px solid var(--line);
+    }
+    .metric {
+      grid-column: span 4; min-height: 205px; padding: 32px 24px 28px 0;
+      border-bottom: 1px solid var(--line); position: relative;
+    }
+    .metric:not(:nth-child(3n+1)) { padding-left: 28px; border-left: 1px solid var(--line); }
+    .metric-value {
+      display: block; margin-bottom: 13px; color: var(--accent); font-family: var(--serif);
+      font-size: clamp(2.75rem, 5vw, 4.5rem); line-height: .95; letter-spacing: -.04em;
+    }
+    .metric-label { display: block; max-width: 240px; color: var(--ink); font-size: .96rem; line-height: 1.45; }
+    .metric-note { display: block; margin-top: 6px; color: var(--ink-soft); font-size: .78rem; }
+    .experience { background: var(--navy); color: var(--paper); }
+    @media (prefers-color-scheme: dark) { .experience { background: #07111b; } }
+    .experience .section-title { color: #f5f8fa; }
+    .experience .section-label { color: #efaa80; }
+    .timeline { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(255,255,255,.18); }
+    .timeline-item { border-bottom: 1px solid rgba(255,255,255,.18); }
+    .timeline-button {
+      width: 100%; border: 0; padding: 27px 0; background: none; color: inherit;
+      display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; gap: 28px; align-items: start;
+      text-align: left; cursor: pointer;
+    }
+    .timeline-button:hover .job-title, .timeline-button:focus-visible .job-title { color: #efaa80; }
+    .job-date { padding-top: 4px; color: #b9c8d3; font-size: .84rem; line-height: 1.45; }
+    .job-heading { display: block; min-width: 0; }
+    .job-title { display: block; margin: 0 0 4px; color: #fff; font-size: 1.2rem; line-height: 1.3; transition: color .2s ease; }
+    .job-company { display: block; margin: 0; color: #c7d4dd; font-size: .94rem; }
+    .expand-icon { width: 28px; height: 28px; margin-top: 2px; position: relative; border: 1px solid rgba(255,255,255,.32); border-radius: 50%; }
+    .expand-icon::before, .expand-icon::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: 10px; height: 1px; background: #fff; transform: translate(-50%, -50%); }
+    .expand-icon::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .2s ease; }
+    .timeline-button[aria-expanded="true"] .expand-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+    .job-details { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s ease; }
+    .job-details > div { overflow: hidden; }
+    .job-details ul { margin: 0 56px 0 218px; padding: 0 0 29px 18px; color: #dce6ed; }
+    .job-details li { margin: 8px 0; padding-left: 7px; }
+    .job-details.open { grid-template-rows: 1fr; }
+    .skills-wrap { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 70px; align-items: start; }
+    .skill-tabs { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+    .skill-tab {
+      padding: 16px 2px; text-align: left; border: 0; border-bottom: 1px solid var(--line);
+      background: transparent; color: var(--ink-soft); cursor: pointer; font-weight: 600;
+    }
+    .skill-tab:hover, .skill-tab:focus-visible { color: var(--accent); }
+    .skill-tab[aria-selected="true"] { color: var(--accent); padding-left: 18px; position: relative; }
+    .skill-tab[aria-selected="true"]::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; background: var(--accent); }
+    .skill-panel { min-height: 240px; }
+    .skill-panel[hidden] { display: none; }
+    .skill-panel h3 { margin: 0 0 24px; font-family: var(--serif); font-size: 2rem; color: var(--navy); }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 12px; }
+    .skill-pill { padding: 11px 15px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); font-size: .95rem; }
+    .credentials { background: var(--surface); border-block: 1px solid var(--line); }
+    .credential-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 80px; }
+    .credential-column h2 { margin-bottom: 34px; }
+    .credential-list { border-top: 1px solid var(--line); }
+    .credential-item { padding: 25px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 24px; }
+    .credential-item h3 { margin: 0 0 6px; font-size: 1.05rem; line-height: 1.4; color: var(--ink); }
+    .credential-item p { margin: 0; color: var(--ink-soft); font-size: .92rem; }
+    .credential-year { color: var(--accent); font-size: .86rem; font-weight: 700; white-space: nowrap; }
+    .contact { padding: 92px 28px max(96px, env(safe-area-inset-bottom)); background: var(--paper); }
+    .contact-inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 50px; align-items: end; }
+    .contact h2 { max-width: 700px; margin-bottom: 14px; font-family: var(--serif); font-size: clamp(2.7rem, 5.5vw, 5rem); line-height: .98; color: var(--navy); letter-spacing: -.04em; }
+    .contact p { margin: 0; color: var(--ink-soft); }
+    .contact-actions { justify-content: flex-end; }
+    .footer-note { max-width: var(--max); margin: 42px auto 0; padding-top: 22px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: .8rem; }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translate(-50%, 18px);
+      padding: 12px 16px; background: var(--ink); color: var(--paper); box-shadow: var(--shadow);
+      border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+      font-size: .9rem;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 820px) {
+      .nav-inner { justify-content: space-between; padding-inline: 20px; }
+      .menu-toggle { display: block; margin-left: auto; }
+      .nav-links {
+        display: none; position: absolute; inset: 64px 0 auto 0; padding: 12px 20px 20px;
+        background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { width: 100%; padding: 11px 0; }
+      .hero { grid-template-columns: 1fr; gap: 42px; padding-top: 72px; }
+      .hero-contact { max-width: 440px; }
+      .about-grid, .skills-wrap, .credential-grid, .contact-inner { grid-template-columns: 1fr; gap: 36px; }
+      .metric { grid-column: span 6; }
+      .metric:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+      .metric:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--line); }
+      .timeline-button { grid-template-columns: 135px minmax(0, 1fr) auto; gap: 18px; }
+      .job-details ul { margin-left: 153px; }
+      .skill-tabs { flex-direction: row; overflow: visible; flex-wrap: wrap; border-top: 0; gap: 8px; }
+      .skill-tab { padding: 9px 11px; border: 1px solid var(--line); }
+      .skill-tab[aria-selected="true"] { padding-left: 11px; color: #fff; background: var(--accent); border-color: var(--accent); }
+      .skill-tab[aria-selected="true"]::before { display: none; }
+      .contact-actions { justify-content: flex-start; }
+    }
+    @media (max-width: 560px) {
+      html { scroll-padding-top: 66px; }
+      .hero, .section-inner, .contact { padding-left: 20px; padding-right: 20px; }
+      .hero { padding-top: 62px; padding-bottom: 68px; }
+      h1 { font-size: clamp(3.85rem, 22vw, 5.8rem); }
+      .role { font-size: 1.45rem; }
+      .section-inner { padding-top: 70px; padding-bottom: 70px; }
+      .section-title { margin-bottom: 32px; }
+      .metrics-grid { display: block; }
+      .metric, .metric:nth-child(even) { min-height: 0; padding: 25px 0; border-left: 0; }
+      .metric-value { font-size: 3rem; }
+      .timeline-button { grid-template-columns: 1fr auto; gap: 13px; padding: 23px 0; }
+      .job-date { grid-column: 1 / -1; grid-row: 1; padding: 0; }
+      .job-heading { grid-column: 1; grid-row: 2; }
+      .expand-icon { grid-column: 2; grid-row: 2; }
+      .job-details ul { margin: 0 8px 0 0; padding-bottom: 26px; }
+      .credential-item { grid-template-columns: 1fr; gap: 8px; }
+      .credential-year { grid-row: 1; }
+      .button-row { align-items: stretch; }
+      .contact-actions .button { flex: 1 1 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+    @media print {
+      .site-nav, .hero-contact, .contact, .toast { display: none !important; }
+      body { background: #fff; color: #111; }
+      .hero, .section-inner { padding: 28px 20px; }
+      .experience { background: #fff; color: #111; }
+      .experience .section-title, .job-title { color: #111; }
+      .job-date, .job-company, .job-details ul { color: #333; }
+      .job-details { grid-template-rows: 1fr !important; }
+    }
+  </style>
 </head>
 <body>
-   
-<div id="page">
-    <div class="photo-and-name">
-        <img src="profile.jpeg" class="photo" alt="Profile Picture">
-        <div class="contact-info-box">
-            <h1 class="name">Li Huang</h1>
-            <br>
-            <h3 class="job-title">E-commerce Expert</h3>
-            <p class="contact-details">Phone: +1-415-688-0720 &nbsp; - &nbsp; Email: sinolihuang@gmail.com</p>
-        </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a><a href="#impact">Impact</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
     </div>
-    <div id="objective">
-        <h3>Objective</h3>
-        <p>
-            I am a student of MS Entrepreneurship and Innovation at the University of San Francisco.
-I have 10 years of working experience in international business. Export from China to the USA, Canada, Europe, and the Middle East. I have operated an Amazon store independently for 6 years.
-        </p>
-    </div>
-    <div id="education">
-        <h3>Education</h3>
-        <table>
-            <tr class="school-1">
-                <td rowspan="2">2023 - 2024</td>
-                <td><b>School-1</b>: University of San Francisco (Entrepreneurship & Innovation, MS)</td>
-            </tr>
-            <tr class="school-2">
-                <td><b>School-2</b>: Yangtze Normal University (English/Japanese)</td>
-            </tr>
-            
-            
-            </tr>
-        </table>
-    </div>
-    <div id="work">
-        <h3>Experience</h3>
-        <table>
-            <tr class="work-1">
-                <td>2024 - Present</td>
-                <td><b>Trendsi</b>: TikTok Store Operation: Daily store visits, troubleshooting orders, customer service negative reviews, coordinating with TikTok Account Manager.e</td>
-            </tr>
-            <tr class="work-2">
-                <td>2018 - 2023</td>
-                <td><b>Chongqing Furuide Import and Export Trading Co., Ltd</b>: Founder:I started an export business with an initial investment of $3K in 2018, and over a period of 5 years, I worked full-time on the business to grow the
-                    initial investment by a factor of 45x. The business generated net sales of $500K in 2023.</td>
-            </tr>
- 
-        </table>
-    </div>
-    <div id="bio-data">
-        <h3>Li Huang</h3>
-        <table>
-            <tr>
-                <td>F'Name:</td>
-                <td><b>Li Huang</b></td>
-            </tr>
-            <tr>
-                <td>Date of Birth:</td>
-                <td><b>19<sup>th</sup> February 1991</b></td>
-            </tr>
-            <tr>
-                <td>Religion:</td>
-                <td><b>None</b></td>
-            </tr>
-            <tr>
-                <td>Nationality:</td>
-                <td><b>Chinese</b></td>
-            </tr>
-            <tr>
-                <td>Marital Status:</td>
-                <td><b>Single</b></td>
-            </tr>
-        </table>
-    </div>
-</div>
+  </nav>
 
+  <main id="main">
+    <header class="hero">
+      <div>
+        <div class="hero-rule" aria-hidden="true"></div>
+        <h1>Li Huang</h1>
+        <p class="role">Product Development Manager (Market Analyst), Home &amp; Kitchen | E-commerce Marketplaces</p>
+        <p class="location">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>
+          Fremont, CA
+        </p>
+      </div>
+      <aside class="hero-contact" aria-label="Contact Li Huang">
+        <p>Leading Home &amp; Kitchen product research, selection, and development at E&amp;E Co. across Amazon, Macy’s, and Wayfair.</p>
+        <div class="button-row">
+          <a class="button" href="mailto:thegrayhunt2018@gmail.com">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8"/></svg>Email
+          </a>
+          <a class="button secondary" href="https://linkedin.com/in/li-huang-34425928b" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </aside>
+    </header>
+
+    <section class="about" id="about">
+      <div class="section-inner about-grid">
+        <div><p class="section-label">Profile</p><h2 class="section-title">Operator.<br />Founder.<br />Builder.</h2></div>
+        <div class="about-copy">
+          <p>Product development manager for Home &amp; Kitchen categories across Amazon, Macy’s, and Wayfair, with 10+ years across DTC marketplaces and B2B international trade. Founded and scaled an export business from $3K in initial capital to $500K in annual net sales.</p>
+          <p>Hands-on across Amazon, Etsy, TikTok Shop, and Shopify: product selection, market research, listing SEO, Amazon Ads (3.9x ROAS), influencer/KOL marketing, and analytics-driven inventory planning. Trilingual: Mandarin (native), English (proficient), Japanese (intermediate). M.S., Entrepreneurship &amp; Innovation, University of San Francisco.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics" id="impact">
+      <div class="section-inner">
+        <p class="section-label">Measured impact</p>
+        <h2 class="section-title">Results at a glance</h2>
+        <div class="metrics-grid" aria-label="Career impact metrics">
+          <div class="metric"><span class="metric-value" data-count="97.5" data-prefix="$" data-suffix="K">$97.5K</span><span class="metric-label">Combined Amazon + Etsy revenue, Q1–Q3 2026</span><span class="metric-note">+49% Q1 → Q3 ($25.7K → $38.4K/qtr)</span></div>
+          <div class="metric"><span class="metric-value" data-count="106" data-prefix="+" data-suffix="%">+106%</span><span class="metric-label">Etsy revenue growth QoQ</span></div>
+          <div class="metric"><span class="metric-value" data-count="17.5" data-suffix="%">17.5%</span><span class="metric-label">Amazon conversion rate</span></div>
+          <div class="metric"><span class="metric-value" data-count="3.9" data-suffix="x">3.9x</span><span class="metric-label">Amazon Ads ROAS</span></div>
+          <div class="metric"><span class="metric-value" data-count="2700" data-format="comma" data-suffix="+">2,700+</span><span class="metric-label">Etsy listings SEO-optimized</span></div>
+          <div class="metric"><span class="metric-value" data-count="500" data-prefix="$" data-suffix="K">$500K</span><span class="metric-label">Annual net sales as founder</span></div>
+          <div class="metric"><span class="metric-value" data-count="5" data-prefix="$" data-suffix="M">$5M</span><span class="metric-label">B2B sales personally secured</span></div>
+          <div class="metric"><span class="metric-value" data-count="10" data-suffix="+">10+</span><span class="metric-label">Years experience</span></div>
+          <div class="metric"><span class="metric-value" data-count="7">7</span><span class="metric-label">Marketplaces</span><span class="metric-note">Amazon, Macy’s, Wayfair, Etsy, TikTok Shop, Shopify, Shopee</span></div>
+          <div class="metric"><span class="metric-value" data-count="100" data-suffix="+">100+</span><span class="metric-label">Creators recruited</span></div>
+          <div class="metric"><span class="metric-value" data-count="6" data-prefix="$" data-suffix="K">$6K</span><span class="metric-label">Daily revenue (Nutr)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="section-inner">
+        <p class="section-label">Career</p>
+        <h2 class="section-title">Experience</h2>
+        <ol class="timeline">
+          <li class="timeline-item">
+            <button class="timeline-button" type="button" aria-expanded="true" aria-controls="job-ee"><span class="job-date">Dec 2026 – Present</span><span class="job-heading"><span class="job-title">Product Development Manager (Market Analyst), Home &amp; Kitchen</span><span class="job-company">E&amp;E Co. · Fremont, CA</span></span><span class="expand-icon" aria-hidden="true"></span></button>
+            <div class="job-details open" id="job-ee"><div><ul>
+              <li>Lead product research, selection, and development for Home &amp; Kitchen categories across Amazon, Macy’s, and Wayfair, evaluating marketplace-specific requirements, merchandising strategies, and pricing structures for each channel.</li>
+              <li>Assign market research projects and coordinate deliverables with a China-based research team to identify consumer trends, evaluate market demand, monitor competitors, and uncover new product opportunities.</li>
+              <li>Evaluate product opportunities based on category trends, competitive positioning, pricing, customer demand, and potential profitability, using Tableau dashboards and business intelligence tools to support data-driven selection decisions.</li>
+              <li>Communicate directly with manufacturers and suppliers in China to evaluate product feasibility, sourcing options, manufacturing capabilities, pricing, and production timelines.</li>
+              <li>Collaborate with overseas research teams, manufacturers, and internal stakeholders to move product opportunities from market research and evaluation toward sourcing and product development.</li>
+            </ul></div></div>
+          </li>
+          <li class="timeline-item">
+            <button class="timeline-button" type="button" aria-expanded="false" aria-controls="job-wildfair"><span class="job-date">Mar 2025 – Aug 2025<br />Oct 2025 – Dec 2026</span><span class="job-heading"><span class="job-title">Ecommerce Manager</span><span class="job-company">WildFair · Fremont, CA</span></span><span class="expand-icon" aria-hidden="true"></span></button>
+            <div class="job-details" id="job-wildfair"><div><ul><li>Managed Amazon and Etsy storefronts end to end — listings, SEO, pricing, promotions, fulfillment, and account health — growing combined Amazon + Etsy revenue 49% from Q1 to Q3 2026 ($25.7K → $38.4K per quarter; $97.5K across Q1–Q3).</li><li>Grew Etsy revenue 106% QoQ ($7.0K → $14.5K, 312 → 667 orders).</li><li>Lifted Amazon conversion 16.0% → 17.5%.</li><li>Managed ~$3.8K Amazon ad spend at ~3.9x ROAS in H1 2026, improving to 5.26x ROAS in Q3 2026.</li></ul></div></div>
+          </li>
+          <li class="timeline-item">
+            <button class="timeline-button" type="button" aria-expanded="false" aria-controls="job-zillion"><span class="job-date">Aug 2025 – Oct 2025</span><span class="job-heading"><span class="job-title">Ecommerce Project Manager</span><span class="job-company">Zillion Group · Hayward, CA</span></span><span class="expand-icon" aria-hidden="true"></span></button>
+            <div class="job-details" id="job-zillion"><div><ul><li>Operated Etsy storefront.</li><li>SEO-optimized 2,700+ listings.</li><li>Kept 5-star average review score.</li></ul></div></div>
+          </li>
+          <li class="timeline-item">
+            <button class="timeline-button" type="button" aria-expanded="false" aria-controls="job-nutr"><span class="job-date">Sep 2024 – Mar 2025</span><span class="job-heading"><span class="job-title">Ecommerce Manager</span><span class="job-company">Nutr · San Francisco, CA</span></span><span class="expand-icon" aria-hidden="true"></span></button>
+            <div class="job-details" id="job-nutr"><div><ul><li>Managed Amazon + TikTok Shop US accounts for a business generating ~$6K in daily revenue.</li><li>Managed Amazon ads with ACOS optimization.</li><li>Recruited 100+ creators for the influencer/affiliate program using Euka automation software.</li></ul></div></div>
+          </li>
+          <li class="timeline-item">
+            <button class="timeline-button" type="button" aria-expanded="false" aria-controls="job-trendsi"><span class="job-date">May 2024 – Aug 2024</span><span class="job-heading"><span class="job-title">Marketing Intern</span><span class="job-company">Trendsi · Menlo Park, CA</span></span><span class="expand-icon" aria-hidden="true"></span></button>
+            <div class="job-details" id="job-trendsi"><div><ul><li>Operated a TikTok Shop processing a few thousand dollars in orders daily.</li><li>Managed promotions and pricing.</li></ul></div></div>
+          </li>
+          <li class="timeline-item">
+            <button class="timeline-button" type="button" aria-expanded="false" aria-controls="job-cspace"><span class="job-date">Jan 2024 – May 2024</span><span class="job-heading"><span class="job-title">Business Consultant Intern</span><span class="job-company">C Space · San Francisco, CA</span></span><span class="expand-icon" aria-hidden="true"></span></button>
+            <div class="job-details" id="job-cspace"><div><ul><li>Partnered with Apple's China team on community management and market research.</li></ul></div></div>
+          </li>
+          <li class="timeline-item">
+            <button class="timeline-button" type="button" aria-expanded="false" aria-controls="job-founder"><span class="job-date">Jul 2018 – Jul 2023</span><span class="job-heading"><span class="job-title">Founder</span><span class="job-company">Chongqing Furuide Import and Export Trading Co. · Shenzhen, China</span></span><span class="expand-icon" aria-hidden="true"></span></button>
+            <div class="job-details" id="job-founder"><div><ul><li>Started with $3K in initial capital, grew investment 45x, and reached $500K net sales in 2023.</li><li>Ran Amazon, Shopify, Shopee, and TikTok stores.</li><li>Built the brand through KOL marketing.</li></ul></div></div>
+          </li>
+          <li class="timeline-item">
+            <button class="timeline-button" type="button" aria-expanded="false" aria-controls="job-hogood"><span class="job-date">May 2016 – Jun 2018</span><span class="job-heading"><span class="job-title">Regional Sales Manager</span><span class="job-company">Hogood Coffee · Kunming, China</span></span><span class="expand-icon" aria-hidden="true"></span></button>
+            <div class="job-details" id="job-hogood"><div><ul><li>Personally secured $5M in B2B sales.</li><li>Built dealer networks and represented the company at trade exhibitions.</li></ul></div></div>
+          </li>
+          <li class="timeline-item">
+            <button class="timeline-button" type="button" aria-expanded="false" aria-controls="job-taihai"><span class="job-date">Jun 2013 – May 2016</span><span class="job-heading"><span class="job-title">Foreign Trade Sales</span><span class="job-company">Shanghai Taihai Import and Export Trading Co. · Shanghai, China</span></span><span class="expand-icon" aria-hidden="true"></span></button>
+            <div class="job-details" id="job-taihai"><div><ul><li>Managed international B2B auto-parts sales.</li></ul></div></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-inner">
+        <p class="section-label">Capabilities</p>
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-wrap">
+          <div class="skill-tabs" role="tablist" aria-label="Skill categories">
+            <button class="skill-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-product" id="tab-product">Product Development</button>
+            <button class="skill-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-marketplaces" id="tab-marketplaces">Marketplaces &amp; Advertising</button>
+            <button class="skill-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-marketing" id="tab-marketing">Marketing</button>
+            <button class="skill-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-data" id="tab-data">Data &amp; Systems</button>
+            <button class="skill-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-languages" id="tab-languages">Languages</button>
+          </div>
+          <div>
+            <div class="skill-panel" id="panel-product" role="tabpanel" aria-labelledby="tab-product"><h3>Product Development</h3><div class="skill-list"><span class="skill-pill">Product Development</span><span class="skill-pill">Product Selection</span><span class="skill-pill">Market Research</span><span class="skill-pill">Competitive Analysis</span><span class="skill-pill">Tableau</span><span class="skill-pill">E-commerce Marketplace Strategy</span><span class="skill-pill">Supplier &amp; Manufacturer Coordination</span><span class="skill-pill">Cross-functional Team Management</span><span class="skill-pill">Amazon</span><span class="skill-pill">Macy’s</span><span class="skill-pill">Wayfair</span></div></div>
+            <div class="skill-panel" id="panel-marketplaces" role="tabpanel" aria-labelledby="tab-marketplaces" hidden><h3>Marketplaces &amp; Advertising</h3><div class="skill-list"><span class="skill-pill">Amazon Seller Central</span><span class="skill-pill">Etsy</span><span class="skill-pill">TikTok Shop</span><span class="skill-pill">Shopify</span><span class="skill-pill">Shopee</span><span class="skill-pill">Macy’s</span><span class="skill-pill">Wayfair</span><span class="skill-pill">Amazon Ads</span><span class="skill-pill">Google Analytics</span></div></div>
+            <div class="skill-panel" id="panel-marketing" role="tabpanel" aria-labelledby="tab-marketing" hidden><h3>Marketing</h3><div class="skill-list"><span class="skill-pill">SEO</span><span class="skill-pill">KOL/influencer marketing</span><span class="skill-pill">Affiliate programs</span><span class="skill-pill">Social media</span></div></div>
+            <div class="skill-panel" id="panel-data" role="tabpanel" aria-labelledby="tab-data" hidden><h3>Data &amp; Systems</h3><div class="skill-list"><span class="skill-pill">Tableau</span><span class="skill-pill">Python</span><span class="skill-pill">SQL</span><span class="skill-pill">HTML</span><span class="skill-pill">Excel</span><span class="skill-pill">ERP</span><span class="skill-pill">SAP</span><span class="skill-pill">CRM</span></div></div>
+            <div class="skill-panel" id="panel-languages" role="tabpanel" aria-labelledby="tab-languages" hidden><h3>Languages</h3><div class="skill-list"><span class="skill-pill">Mandarin · Native</span><span class="skill-pill">English · Proficient</span><span class="skill-pill">Japanese · Intermediate</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="credentials" id="education">
+      <div class="section-inner credential-grid">
+        <div class="credential-column">
+          <p class="section-label">Academic foundation</p><h2 class="section-title">Education</h2>
+          <div class="credential-list">
+            <div class="credential-item"><div><h3>M.S. Entrepreneurship &amp; Innovation</h3><p>University of San Francisco</p></div><span class="credential-year">2023–2024</span></div>
+            <div class="credential-item"><div><h3>B.A. English/Japanese</h3><p>Yangtze Normal University</p></div><span class="credential-year">2009–2013</span></div>
+          </div>
+        </div>
+        <div class="credential-column">
+          <p class="section-label">Beyond the role</p><h2 class="section-title">Leadership</h2>
+          <div class="credential-list">
+            <div class="credential-item"><div><h3>School of Management Ambassador to China</h3><p>University of San Francisco</p></div><span class="credential-year">Feb 2024 – Aug 2024</span></div>
+            <div class="credential-item"><div><h3>Volunteer Organizer</h3><p>TechCrunch Disrupt</p></div><span class="credential-year">2023</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="contact-inner">
+      <div><p class="section-label">Get in touch</p><h2>Let’s find the next product opportunity.</h2><p>Based in Fremont, CA.</p></div>
+      <div class="button-row contact-actions">
+        <a class="button" href="mailto:thegrayhunt2018@gmail.com">Email Li</a>
+        <a class="button secondary" href="https://linkedin.com/in/li-huang-34425928b" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <button class="button secondary pdf-button" type="button">Download Resume (PDF)</button>
+      </div>
+    </div>
+    <p class="footer-note">© <span id="year">2026</span> Li Huang</p>
+  </footer>
+  <div class="toast" role="status" aria-live="polite">PDF resume will be available soon.</div>
+
+  <script>
+    (function () {
+      var menuButton = document.querySelector('.menu-toggle');
+      var navLinks = document.querySelector('.nav-links');
+      menuButton.addEventListener('click', function () {
+        var open = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!open));
+        menuButton.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
+        navLinks.classList.toggle('open', !open);
+      });
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          navLinks.classList.remove('open');
+          menuButton.setAttribute('aria-expanded', 'false');
+          menuButton.setAttribute('aria-label', 'Open navigation');
+        });
+      });
+
+      document.querySelectorAll('.timeline-button').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var panel = document.getElementById(button.getAttribute('aria-controls'));
+          var open = button.getAttribute('aria-expanded') === 'true';
+          button.setAttribute('aria-expanded', String(!open));
+          panel.classList.toggle('open', !open);
+        });
+      });
+
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.skill-tab'));
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () { activateTab(tab); });
+        tab.addEventListener('keydown', function (event) {
+          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+          event.preventDefault();
+          var next = event.key === 'ArrowRight' ? (index + 1) % tabs.length : (index - 1 + tabs.length) % tabs.length;
+          tabs[next].focus(); activateTab(tabs[next]);
+        });
+      });
+      function activateTab(activeTab) {
+        tabs.forEach(function (tab) {
+          var selected = tab === activeTab;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.setAttribute('tabindex', selected ? '0' : '-1');
+          document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+        });
+      }
+
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var counters = document.querySelectorAll('[data-count]');
+      function renderCounter(element, progress) {
+        var target = parseFloat(element.dataset.count);
+        var decimals = String(target).indexOf('.') > -1 ? 1 : 0;
+        var value = target * progress;
+        var output = decimals ? value.toFixed(decimals) : Math.round(value).toString();
+        if (element.dataset.format === 'comma') output = Number(output).toLocaleString('en-US');
+        element.textContent = (element.dataset.prefix || '') + output + (element.dataset.suffix || '');
+      }
+      function animateCounter(element) {
+        if (element.dataset.animated) return;
+        element.dataset.animated = 'true';
+        if (reducedMotion) { renderCounter(element, 1); return; }
+        var start;
+        function tick(time) {
+          if (!start) start = time;
+          var progress = Math.min((time - start) / 1000, 1);
+          renderCounter(element, 1 - Math.pow(1 - progress, 3));
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+      if ('IntersectionObserver' in window) {
+        var counterObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) { if (entry.isIntersecting) { animateCounter(entry.target); observer.unobserve(entry.target); } });
+        }, { threshold: .35 });
+        counters.forEach(function (counter) { counterObserver.observe(counter); });
+      } else { counters.forEach(animateCounter); }
+
+      var sections = document.querySelectorAll('main section[id], footer[id]');
+      var links = document.querySelectorAll('.nav-links a');
+      if ('IntersectionObserver' in window) {
+        var sectionObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            links.forEach(function (link) { link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id); });
+          });
+        }, { rootMargin: '-25% 0px -65% 0px' });
+        sections.forEach(function (section) { sectionObserver.observe(section); });
+      }
+
+      var toast = document.querySelector('.toast');
+      var toastTimer;
+      document.querySelector('.pdf-button').addEventListener('click', function () {
+        clearTimeout(toastTimer); toast.classList.add('show');
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+      });
+    })();
+  </script>
 </body>
 </html>
